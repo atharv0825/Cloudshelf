@@ -17,14 +17,15 @@ public class FileDocument {
     @Id
     private String id;
     private String fileName;
-    private String fileKey; // unique identifier in S3
-    private String fileUrl; // signed or public URL
+    private String folderId;
+    private String fileKey;
+    private String fileUrl;
     private String contentType;
-    private long size; // bytes
-    private String userId; // reference to User._id
+    private long size;
+    private String userId;
     private List<String> tags;
     private boolean isPublic;
     private LocalDateTime uploadedAt;
     private int version;
-    private String aiSummary; // optional: NLP-generated file summary
+    private String aiSummary; // if AI features is implemented
 }

@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: cloudshelf
+
+#Database
+  data:
+    mongodb: ${MONGO_URI}
+    database: CloudSearch_online
+
+#Accutator
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+#config
+aws:
+  region: ${REGION}
+  s3:
+    bucket: ${BUCKET_NAME}
+
+cloud:
+  aws:
+    region:
+      static: ${REGION}
+    stack:
+      auto: false
+    credentials:
+      access-key: ${AWS_ACCESS_KEY}
+      secret-key: ${AWS_SECRET_KEY}
+    s3:
+      bucket: ${BUCKET_NAME}
+
+#Ports
+
+kafka:
+  bootstrap-servers: localhost:9092
+
+server:
+  port: 8080
+
